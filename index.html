@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Lofe Candles | Light Up Your Moments</title>
+    <meta name="description" content="Hand-poured artisan candles designed to transform your space into a sanctuary. Explore scented, decorative, and gift candle collections.">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="tailwind-config.js"></script>
+    <link rel="stylesheet" href="shared.css" />
+</head>
+
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+    <!-- Page Transition Overlay -->
+    <div class="page-transition-overlay active"></div>
+
+    <!-- Nav (injected by JS) -->
+    <div id="nav-container"></div>
+
+    <main>
+        <!-- Hero Section with Video Background -->
+        <section class="relative h-screen flex items-center justify-center overflow-hidden bg-surface-dim">
+            <div class="absolute inset-0 z-0">
+                <video autoplay muted loop playsinline class="video-bg opacity-50 mix-blend-multiply">
+                    <source src="https://cdn.pixabay.com/video/2020/07/30/45349-445025286_large.mp4" type="video/mp4">
+                </video>
+                <img alt="Atmospheric candle" class="w-full h-full object-cover opacity-60 mix-blend-multiply absolute inset-0"
+                    data-alt="Close-up of a single artisan candle burning in a dimly lit, warm cream-toned room with soft bokeh background"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuClKxae0d5qdDX3tABaC-IxgFgYMS_3y7E5xzWkNj2OjpcCnTeiKD-UO3angFNAcKsgkfcDlFrCvGRicZ8OX5e_2NcYAGWqExBq-GDtCixqw8VzzxDD5MQqDSKyDb-U70VC3hRww_zB3MBG-uWQVgvQU1O51667kfDxBAU-uinowDfGN4IDhN-gXZ56nP-UrOW6b4xdMd_fFoZKdtXfjXdtl-CRolJeAdtEZ8rBLxKiZuEITpFzJXDceDnLnCeEkxaGwsMrjwEa3Ws"
+                    style="display:none" id="hero-fallback" />
+                <div class="absolute inset-0 bg-gradient-to-b from-transparent via-surface/20 to-surface"></div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] candle-flicker candle-flicker-anim opacity-40 rounded-full blur-[100px]"></div>
+            </div>
+            <div class="relative z-10 text-center px-6 max-w-4xl">
+                <h1 class="font-headline italic text-7xl md:text-9xl text-primary leading-tight tracking-tighter mb-6 hero-text-reveal">
+                    Light Up Your <br />Moments
+                </h1>
+                <p class="font-body text-lg md:text-xl text-on-surface-variant max-w-xl mx-auto mb-12 leading-relaxed hero-text-reveal-delay">
+                    Hand-poured vessels of warmth designed to transform your space into a digital sanctuary.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center hero-text-reveal-delay-2">
+                    <a href="shop.html"
+                        class="bg-primary text-on-primary px-10 py-4 rounded-xl font-medium text-lg hover:shadow-[0_0_20px_#ffb599] transition-all duration-500">
+                        Explore Collections
+                    </a>
+                    <a href="shop.html?mood=relax"
+                        class="bg-surface-container-highest text-primary px-10 py-4 rounded-xl font-medium text-lg hover:bg-surface-container-lowest transition-all">
+                        Find Your Mood
+                    </a>
+                </div>
+            </div>
+            <!-- Scroll indicator -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 float-anim">
+                <span class="material-symbols-outlined text-primary/50 text-3xl">expand_more</span>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="py-24 px-8 md:px-16 lg:px-24 bg-surface">
+            <div class="flex flex-col md:flex-row justify-between items-baseline mb-16 gap-4 animate-on-scroll">
+                <h2 class="font-headline text-4xl text-primary">Signature Vessels</h2>
+                <a class="text-primary font-label uppercase tracking-widest text-sm border-b-2 border-primary-container pb-1"
+                    href="shop.html">Shop All Products</a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 stagger-children" id="featured-products">
+                <!-- Filled by JS -->
+            </div>
+        </section>
+
+        <!-- Categories Bento Grid -->
+        <section class="py-24 px-8 md:px-16 lg:px-24 bg-surface-container-low">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[600px]">
+                    <div class="md:col-span-7 relative group overflow-hidden rounded-2xl editorial-shadow animate-slide-left">
+                        <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                            data-alt="Close up of essential oil being dropped into cream colored wax, aesthetic craft process"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp4FraSiBzqrgnULcTpylp9XCtjqbyDucN5hjJpZgcU6VOXB93yIdzXlyZWYMVOM2V54V_UJCQx4kDY7J7bOT27zOO7kkhi6zijvQ6sFbpelPs0abwmRR7oDFKeXliqStpw_aGwT4FyUxxwec8I16RmJrjhum6wl9SIVuq9c1FCp22NJY8l-J8zMRtDX0ocFL4gotg09dX-RTzZeOs-nyAE0Hez7gTmVJ2wGRP9HN6oVnSuo2KXiX0EdBRxtXCxq5L1bQ2Gn4C-48" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-10 left-10">
+                            <h3 class="font-headline text-4xl text-white mb-2">Scented</h3>
+                            <p class="text-white/80 font-body mb-6">Masterfully blended fragrance oils for the soul.</p>
+                            <a href="shop.html?category=scented"
+                                class="bg-white text-primary px-6 py-2 rounded-full font-label uppercase tracking-widest text-xs hover:bg-primary-container hover:text-white transition-colors">Shop
+                                Scented</a>
+                        </div>
+                    </div>
+                    <div class="md:col-span-5 grid grid-rows-2 gap-6">
+                        <div class="relative group overflow-hidden rounded-2xl editorial-shadow animate-slide-right">
+                            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                                data-alt="Artistic uniquely shaped decorative candles in neutral tones on a plaster pedestal"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7enpz3xzViiu17Uf1bbectS1HXfHM8eR3AGViAqu-ke-b9dCzyinBx5HtQQ2--JR07RciFn_g30CyZA1l65f8bgB0lwTSAAqQMWRSlxlfvzS13nt_XjTXW2GBwe15_8yCy4gXyUP75jywRHLI0A4Wj7VHfb6-JRlNTQNJ24BhphzBy3_9WV3DZ6-EdVDefTnenniBrv2m5RiPvYfQd0a6X9PIdi2jBCpgAXL5S9_U_Q5KPll4J_GZ1q2iQg4O4ZifeWcwE9B5kw0" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-secondary/80 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-6 left-6">
+                                <h3 class="font-headline text-2xl text-white mb-2">Decorative</h3>
+                                <a href="shop.html?category=decorative"
+                                    class="text-white font-label uppercase tracking-widest text-xs border-b border-white/50 pb-1">Browse
+                                    Sculptures</a>
+                            </div>
+                        </div>
+                        <div class="relative group overflow-hidden rounded-2xl editorial-shadow animate-slide-right" style="transition-delay: 0.2s;">
+                            <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                                data-alt="Beautifully gift wrapped candle box with silk ribbon and a small sprig of dried lavender"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr6Ee_I5BRza-2nRYGinP54H-1Lg7VdJNSHPPVb3KR8MIZTIjRciyMOl8gTA0hbSLwFfExvgPjbWEs_DQWsngAYo0Deig65ujVpVVIZqDh3cG6NjuMbUQASsmVLbEWZ3aonQkYG4JKb61eEfXBrxFz4GD26ks0bHBwSsWErNFC2lh_lJ8_Ixu96IoK-iiLxZawrk3gtzrvX8gNxqffMJ1h4fFyxuIwI5bUE8GiTESQbEYDDi08x5dCRb3rZLxT-Ma8UTqGNXsFau0" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-on-primary-fixed-variant/80 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-6 left-6">
+                                <h3 class="font-headline text-2xl text-white mb-2">Gift Sets</h3>
+                                <a href="shop.html?category=gift"
+                                    class="text-white font-label uppercase tracking-widest text-xs border-b border-white/50 pb-1">Curate
+                                    a Box</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mood-Based Candle Selector -->
+        <section class="py-24 px-8 bg-surface" id="mood-selector">
+            <div class="max-w-4xl mx-auto text-center animate-on-scroll">
+                <span class="text-primary font-label uppercase tracking-widest text-sm font-semibold">✨ Find Your Scent</span>
+                <h2 class="font-headline text-5xl text-on-surface mt-4 mb-6">What's Your Mood?</h2>
+                <p class="font-body text-lg text-on-surface-variant mb-12">Select a mood and we'll recommend the perfect candle for you.</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12" id="mood-buttons">
+                    <button onclick="selectMood('relax')" class="mood-btn p-6 rounded-2xl border border-outline-variant/20 bg-surface-container-lowest hover:bg-primary-fixed hover:border-primary/30 transition-all duration-300 group">
+                        <span class="text-3xl block mb-2">🧘</span>
+                        <span class="font-label text-xs uppercase tracking-widest text-on-surface-variant group-hover:text-primary">Relax</span>
+                    </button>
+                    <button onclick="selectMood('focus')" class="mood-btn p-6 rounded-2xl border border-outline-variant/20 bg-surface-container-lowest hover:bg-primary-fixed hover:border-primary/30 transition-all duration-300 group">
+                        <span class="text-3xl block mb-2">🎯</span>
+                        <span class="font-label text-xs uppercase tracking-widest text-on-surface-variant group-hover:text-primary">Focus</span>
+                    </button>
+                    <button onclick="selectMood('romantic')" class="mood-btn p-6 rounded-2xl border border-outline-variant/20 bg-surface-container-lowest hover:bg-primary-fixed hover:border-primary/30 transition-all duration-300 group">
+                        <span class="text-3xl block mb-2">💕</span>
+                        <span class="font-label text-xs uppercase tracking-widest text-on-surface-variant group-hover:text-primary">Romantic</span>
+                    </button>
+                    <button onclick="selectMood('nostalgia')" class="mood-btn p-6 rounded-2xl border border-outline-variant/20 bg-surface-container-lowest hover:bg-primary-fixed hover:border-primary/30 transition-all duration-300 group">
+                        <span class="text-3xl block mb-2">🍂</span>
+                        <span class="font-label text-xs uppercase tracking-widest text-on-surface-variant group-hover:text-primary">Nostalgia</span>
+                    </button>
+                </div>
+                <div id="mood-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-500"></div>
+            </div>
+        </section>
+
+        <!-- Storytelling / Mood Section -->
+        <section class="py-32 px-8 overflow-hidden bg-surface">
+            <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-20">
+                <div class="lg:w-1/2 relative animate-slide-left">
+                    <div class="relative z-10 rounded-2xl overflow-hidden editorial-shadow -rotate-2">
+                        <img alt="The Lofe Story" class="w-full h-full object-cover"
+                            data-alt="A woman reading a book by candlelight in a cozy, sun-drenched nook with warm textiles and soft shadows"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdJhdawA7eqmIh-Z7--Jdq9Y9gFZnFswCQDaTAPBiH0bufC7dpQia2t0pgu2QtCMWrSO11zsxJp3IdbeRipe2eserlq2mnpvHS3GHAGKVcD9yb4M3NThVxgxf0nbKCVlIxjPv2ytxcM-V1t41B3S_MQF0Jg146QPzNHtaE5THWGb8RhcvU3WzAjCF0hjwwOtvYgmiTGVnmIKjQnIVwL28Acn37PLW_D7ckQ6KCzY8ogHaWlOJjw6BtKkTXuKJF0X2eJyQvuqOlaeY" />
+                    </div>
+                    <div class="absolute -top-10 -right-10 w-64 h-64 bg-primary-container/20 rounded-full blur-3xl z-0 slow-spin"></div>
+                    <div class="absolute -bottom-10 -left-10 w-48 h-48 bg-secondary-fixed/30 rounded-full blur-2xl z-0"></div>
+                </div>
+                <div class="lg:w-1/2 space-y-8 animate-slide-right">
+                    <span class="text-primary font-label uppercase tracking-widest text-sm font-semibold">The Lofe
+                        Philosophy</span>
+                    <h2 class="font-headline text-5xl md:text-6xl text-on-surface leading-tight">Scents for every
+                        <br />state of being.</h2>
+                    <p class="font-body text-lg text-on-surface-variant leading-relaxed">
+                        We believe that scent is more than a fragrance—it's a gateway to your internal world. Our
+                        collections are categorized not just by ingredients, but by the "state of being" they
+                        facilitate. Whether you seek <span class="text-primary italic">Stillness</span>, <span
+                            class="text-primary italic">Creativity</span>, or <span
+                            class="text-primary italic">Connection</span>, our vessels are designed to anchor you in the
+                        now.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <span class="px-6 py-2 rounded-full border border-outline-variant/30 text-on-surface-variant font-label text-xs uppercase tracking-widest">Focus</span>
+                        <span class="px-6 py-2 rounded-full border border-outline-variant/30 text-on-surface-variant font-label text-xs uppercase tracking-widest">Rest</span>
+                        <span class="px-6 py-2 rounded-full border border-outline-variant/30 text-on-surface-variant font-label text-xs uppercase tracking-widest">Romance</span>
+                        <span class="px-6 py-2 rounded-full border border-outline-variant/30 text-on-surface-variant font-label text-xs uppercase tracking-widest">Nostalgia</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-24 px-8 bg-surface-container-lowest">
+            <div class="max-w-4xl mx-auto text-center mb-16 animate-on-scroll">
+                <span class="material-symbols-outlined text-primary-container text-4xl mb-4" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+                <h2 class="font-headline text-3xl text-on-surface">The Ethereal Experience</h2>
+            </div>
+            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 stagger-children">
+                <div class="space-y-6 animate-on-scroll">
+                    <div class="flex gap-1 text-primary-container">
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="italic font-body text-on-surface-variant leading-relaxed">"The Velvet Ember transformed my
+                        evening ritual. The way the wood wick crackles is simply hypnotic."</p>
+                    <div class="pt-4 border-t border-outline-variant/10">
+                        <p class="font-label text-sm uppercase tracking-widest font-bold text-primary">Eleanor K.</p>
+                        <p class="text-xs text-outline font-label">Paris, France</p>
+                    </div>
+                </div>
+                <div class="space-y-6 animate-on-scroll">
+                    <div class="flex gap-1 text-primary-container">
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="italic font-body text-on-surface-variant leading-relaxed">"Beautiful vessels that double
+                        as art pieces. I love how the scent lingers subtly for hours after burning."</p>
+                    <div class="pt-4 border-t border-outline-variant/10">
+                        <p class="font-label text-sm uppercase tracking-widest font-bold text-primary">Julian R.</p>
+                        <p class="text-xs text-outline font-label">London, UK</p>
+                    </div>
+                </div>
+                <div class="space-y-6 animate-on-scroll">
+                    <div class="flex gap-1 text-primary-container">
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                    <p class="italic font-body text-on-surface-variant leading-relaxed">"The Gift Sets are so
+                        thoughtfully packaged. Giving a Lofe candle feels like giving a piece of serenity."</p>
+                    <div class="pt-4 border-t border-outline-variant/10">
+                        <p class="font-label text-sm uppercase tracking-widest font-bold text-primary">Mia T.</p>
+                        <p class="text-xs text-outline font-label">New York, USA</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="py-32 px-8 flex justify-center bg-surface">
+            <div class="w-full max-w-4xl bg-surface-container rounded-[2rem] p-12 md:p-24 text-center editorial-shadow relative overflow-hidden animate-scale-in">
+                <div class="absolute -top-20 -right-20 w-80 h-80 bg-primary-fixed/20 rounded-full blur-[100px]"></div>
+                <div class="relative z-10">
+                    <h2 class="font-headline text-5xl text-primary mb-6">Enter the Atelier</h2>
+                    <p class="font-body text-lg text-on-surface-variant mb-12 max-w-md mx-auto">Subscribe for exclusive
+                        scent launches, atelier notes, and mindful burning rituals.</p>
+                    <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onsubmit="event.preventDefault(); showToast('Welcome to the Atelier ✨'); this.reset();">
+                        <input class="flex-1 bg-surface-container-lowest border-none rounded-xl px-6 py-4 focus:ring-1 focus:ring-primary text-on-surface"
+                            placeholder="Your email address" type="email" required />
+                        <button type="submit"
+                            class="bg-primary text-on-primary px-8 py-4 rounded-xl font-label uppercase tracking-widest text-xs hover:bg-on-primary-fixed-variant transition-all">Join
+                            Us</button>
+                    </form>
+                    <p class="mt-8 text-xs font-label text-outline uppercase tracking-widest opacity-60">No spam. Only
+                        light.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (injected by JS) -->
+    <div id="footer-container"></div>
+
+    <script src="data.js"></script>
+    <script src="shared.js"></script>
+    <script>
+        // Inject nav and footer
+        document.getElementById('nav-container').innerHTML = getNavHTML('home');
+        document.getElementById('footer-container').innerHTML = getFooterHTML();
+
+        // Video fallback
+        const heroVideo = document.querySelector('video');
+        if (heroVideo) {
+            heroVideo.addEventListener('error', () => {
+                heroVideo.style.display = 'none';
+                document.getElementById('hero-fallback').style.display = 'block';
+            });
+        }
+
+        // Populate featured products (first 4)
+        const featuredContainer = document.getElementById('featured-products');
+        PRODUCTS.slice(0, 4).forEach(product => {
+            featuredContainer.innerHTML += buildProductCard(product);
+        });
+
+        // Mood selector
+        function selectMood(mood) {
+            // Highlight selected button
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.classList.remove('bg-primary-fixed', 'border-primary/30');
+            });
+            event.currentTarget.classList.add('bg-primary-fixed', 'border-primary/30');
+
+            const results = PRODUCTS.filter(p => p.mood === mood).slice(0, 3);
+            const container = document.getElementById('mood-results');
+            container.innerHTML = results.map(p => buildProductCard(p)).join('');
+            // Re-init scroll animations for new elements
+            initScrollAnimations();
+        }
+    </script>
+</body>
+
+</html>

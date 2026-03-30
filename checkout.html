@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Checkout | Lofe Candles</title>
+    <meta name="description" content="Complete your Lofe Candles order securely.">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="tailwind-config.js"></script>
+    <link rel="stylesheet" href="shared.css" />
+    <!-- Razorpay Checkout Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+    <div class="page-transition-overlay active"></div>
+    <div id="nav-container"></div>
+
+    <main class="pt-32 pb-20 px-6 md:px-12 lg:px-24 max-w-6xl mx-auto min-h-screen">
+        <h1 class="font-headline text-6xl text-primary mb-12 hero-text-reveal">Checkout</h1>
+
+        <!-- Order Confirmed State (hidden initially) -->
+        <div id="order-confirmed" class="hidden text-center py-20">
+            <div class="inline-block p-6 bg-primary-fixed/30 rounded-full mb-6 glow-pulse">
+                <span class="material-symbols-outlined text-5xl text-primary">check_circle</span>
+            </div>
+            <h2 class="font-headline text-4xl text-on-surface mb-4">Order Confirmed!</h2>
+            <p class="text-on-surface-variant text-lg mb-4">Thank you for your order. Your candles are being prepared with love.</p>
+            <div class="bg-surface-container-lowest rounded-2xl p-8 max-w-md mx-auto mb-8 editorial-shadow">
+                <p class="font-label text-xs uppercase tracking-widest text-outline mb-2">Your Tracking ID</p>
+                <p id="confirmed-order-id" class="font-headline text-3xl text-primary mb-4"></p>
+                <p class="text-sm text-on-surface-variant">Save this ID to track your order status.</p>
+            </div>
+            <div class="flex gap-4 justify-center">
+                <a href="tracking.html" class="lofe-btn">Track Your Order</a>
+                <a href="shop.html" class="lofe-btn-outline">Continue Shopping</a>
+            </div>
+        </div>
+
+        <!-- Checkout Form -->
+        <div id="checkout-form-container" class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <!-- Shipping & Payment -->
+            <div class="lg:col-span-7">
+                <form id="checkout-form" onsubmit="placeOrder(event)">
+                    <!-- Shipping Info -->
+                    <div class="mb-10 animate-on-scroll">
+                        <h2 class="font-headline text-2xl text-on-surface mb-6 flex items-center gap-3">
+                            <span class="bg-primary text-on-primary w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">1</span>
+                            Shipping Details
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-label uppercase tracking-widest text-outline mb-2">First Name</label>
+                                <input type="text" class="lofe-input" placeholder="Eleanor" required id="first-name" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-label uppercase tracking-widest text-outline mb-2">Last Name</label>
+                                <input type="text" class="lofe-input" placeholder="Knight" required id="last-name" />
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-label uppercase tracking-widest text-outline mb-2">Email</label>
+                                <input type="email" class="lofe-input" placeholder="eleanor@example.com" required id="email" />
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-label uppercase tracking-widest text-outline mb-2">Address</label>
+                                <input type="text" class="lofe-input" placeholder="123 Candle Lane" required id="address" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-label uppercase tracking-widest text-outline mb-2">City</label>
+                                <input type="text" class="lofe-input" placeholder="Paris" required id="city" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-label uppercase tracking-widest text-outline mb-2">Postal Code</label>
+                                <input type="text" class="lofe-input" placeholder="75001" required id="postal" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-label uppercase tracking-widest text-outline mb-2">Country</label>
+                                <input type="text" class="lofe-input" placeholder="France" required id="country" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-label uppercase tracking-widest text-outline mb-2">Phone</label>
+                                <input type="tel" class="lofe-input" placeholder="+33 6 12 34 56 78" id="phone" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Info -->
+                    <div class="mb-10 animate-on-scroll">
+                        <h2 class="font-headline text-2xl text-on-surface mb-6 flex items-center gap-3">
+                            <span class="bg-primary text-on-primary w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">2</span>
+                            Payment Method
+                        </h2>
+                        <div class="bg-surface-container-lowest rounded-2xl p-6 border border-outline-variant/10">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="flex items-center gap-2">
+                                    <input type="radio" name="payment" value="card" checked class="text-primary focus:ring-primary" id="pay-card" />
+                                    <label for="pay-card" class="font-label text-sm uppercase tracking-widest">Credit Card</label>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <input type="radio" name="payment" value="paypal" class="text-primary focus:ring-primary" id="pay-paypal" />
+                                    <label for="pay-paypal" class="font-label text-sm uppercase tracking-widest">PayPal</label>
+                                </div>
+                            </div>
+                            <div id="card-fields" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="md:col-span-2">
+                                    <label class="block text-xs font-label uppercase tracking-widest text-outline mb-2">Card Number</label>
+                                    <input type="text" class="lofe-input" placeholder="4242 4242 4242 4242" maxlength="19" id="card-number" />
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-label uppercase tracking-widest text-outline mb-2">Expiry</label>
+                                    <input type="text" class="lofe-input" placeholder="MM/YY" maxlength="5" id="card-expiry" />
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-label uppercase tracking-widest text-outline mb-2">CVV</label>
+                                    <input type="text" class="lofe-input" placeholder="123" maxlength="4" id="card-cvv" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="lofe-btn w-full py-5 text-sm" id="place-order-btn">
+                        Place Order
+                    </button>
+                </form>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:col-span-5">
+                <div class="bg-surface-container-lowest rounded-2xl p-8 sticky top-32 editorial-shadow animate-slide-right">
+                    <h2 class="font-headline text-2xl text-on-surface mb-6">Order Summary</h2>
+                    <div id="checkout-items" class="space-y-4 mb-6">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div class="border-t border-outline-variant/15 pt-4 space-y-3">
+                        <div class="flex justify-between text-on-surface-variant font-label text-sm">
+                            <span>Subtotal</span>
+                            <span id="co-subtotal">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-on-surface-variant font-label text-sm">
+                            <span>Shipping</span>
+                            <span id="co-shipping">Free</span>
+                        </div>
+                        <div class="border-t border-outline-variant/15 pt-3 flex justify-between font-headline text-xl">
+                            <span>Total</span>
+                            <span id="co-total" class="text-primary">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="data.js"></script>
+    <script src="shared.js"></script>
+    <script>
+        document.getElementById('nav-container').innerHTML = getNavHTML('');
+        document.getElementById('footer-container').innerHTML = getFooterHTML();
+
+        // Render checkout items
+        function renderCheckout() {
+            const items = Cart.getItems();
+            if (items.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            const checkoutItems = document.getElementById('checkout-items');
+            checkoutItems.innerHTML = items.map(item => {
+                const product = PRODUCTS.find(p => p.id === item.id);
+                if (!product) return '';
+                return `
+                <div class="flex gap-4 items-center">
+                    <div class="w-16 h-16 rounded-lg overflow-hidden bg-surface-container flex-shrink-0">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-headline text-sm text-on-surface">${product.name}</p>
+                        <p class="text-xs text-outline">Qty: ${item.qty}</p>
+                    </div>
+                    <p class="font-label text-sm text-primary">$${(product.price * item.qty).toFixed(2)}</p>
+                </div>
+                `;
+            }).join('');
+
+            const subtotal = Cart.getTotal();
+            const shipping = subtotal >= 75 ? 0 : 8.99;
+            document.getElementById('co-subtotal').textContent = '$' + subtotal.toFixed(2);
+            document.getElementById('co-shipping').textContent = shipping === 0 ? 'Free' : '$' + shipping.toFixed(2);
+            document.getElementById('co-total').textContent = '$' + (subtotal + shipping).toFixed(2);
+        }
+
+        async function placeOrder(e) {
+            e.preventDefault();
+            const btn = document.getElementById('place-order-btn');
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Preparing Payment...';
+
+            const items = Cart.getItems();
+            const subtotal = Cart.getTotal();
+            const shipping = subtotal >= 75 ? 0 : 8.99;
+            const total = subtotal + shipping;
+
+            const customerData = {
+                firstName: document.getElementById('first-name').value,
+                lastName: document.getElementById('last-name').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                postalCode: document.getElementById('postal').value,
+                country: document.getElementById('country').value,
+                phone: document.getElementById('phone').value
+            };
+
+            const orderItems = items.map(item => {
+                const product = PRODUCTS.find(p => p.id === item.id);
+                return {
+                    productId: item.id,
+                    name: product.name,
+                    price: product.price,
+                    qty: item.qty
+                };
+            });
+
+            try {
+                // 1. Create Razorpay Order on server
+                const createPayRes = await fetch(API_BASE + '/payment/create-order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        amount: total,
+                        currency: 'INR', // or USD, but Razorpay is usually INR focused
+                        customerInfo: customerData,
+                        cartItems: orderItems
+                    })
+                });
+
+                const payOrder = await createPayRes.json();
+
+                if (payOrder.error) {
+                    throw new Error(payOrder.error);
+                }
+
+                // 2. Open Razorpay Checkout
+                const options = {
+                    key: payOrder.keyId,
+                    amount: payOrder.amount,
+                    currency: payOrder.currency,
+                    name: "Lofe Candles",
+                    description: "Artisan Candle Purchase",
+                    image: "/logo.png", // Replace with your logo
+                    order_id: payOrder.orderId,
+                    handler: async function (response) {
+                        // 3. Verify Payment and Place Final Order
+                        btn.textContent = 'Verifying Payment...';
+                        try {
+                            const verifyRes = await fetch(API_BASE + '/payment/verify', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    razorpay_order_id: response.razorpay_order_id,
+                                    razorpay_payment_id: response.razorpay_payment_id,
+                                    razorpay_signature: response.razorpay_signature,
+                                    demoMode: payOrder.demoMode,
+                                    customer: customerData,
+                                    items: orderItems,
+                                    subtotal,
+                                    shipping,
+                                    total
+                                })
+                            });
+
+                            const data = await verifyRes.json();
+
+                            if (data.success) {
+                                // Show confirmation
+                                document.getElementById('checkout-form-container').classList.add('hidden');
+                                document.getElementById('order-confirmed').classList.remove('hidden');
+                                document.getElementById('confirmed-order-id').textContent = data.orderId;
+                                Cart.clear();
+                                window.scrollTo(0, 0);
+                            } else {
+                                alert("Payment verification failed: " + data.error);
+                                btn.disabled = false;
+                                btn.textContent = originalText;
+                            }
+                        } catch (err) {
+                            alert("Error verifying payment.");
+                            btn.disabled = false;
+                            btn.textContent = originalText;
+                        }
+                    },
+                    prefill: {
+                        name: customerData.firstName + " " + customerData.lastName,
+                        email: customerData.email,
+                        contact: customerData.phone
+                    },
+                    theme: {
+                        color: "#8A4F37"
+                    },
+                    modal: {
+                        ondismiss: function() {
+                            btn.disabled = false;
+                            btn.textContent = originalText;
+                        }
+                    }
+                };
+
+                const rzp = new Razorpay(options);
+                rzp.open();
+
+            } catch (err) {
+                console.error('Checkout error:', err);
+                alert("Failed to initiate payment. " + err.message);
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        }
+
+        renderCheckout();
+    </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Login / Sign Up | Lofe Candles</title>
+    <meta name="description" content="Join the Lofe Candles community or sign in to your account.">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="tailwind-config.js"></script>
+    <link rel="stylesheet" href="shared.css" />
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+    <div class="page-transition-overlay active"></div>
+    <div id="nav-container"></div>
+
+    <main class="pt-32 pb-20 px-6 md:px-12 min-h-screen flex items-center justify-center">
+        <div class="w-full max-w-md">
+            <!-- Login Form -->
+            <div id="login-form" class="bg-surface-container-lowest rounded-2xl p-8 md:p-12 editorial-shadow animate-scale-in">
+                <div class="text-center mb-8">
+                    <span class="text-3xl font-serif italic text-primary block mb-4">Lofe Candles</span>
+                    <h1 class="font-headline text-3xl text-on-surface mb-2">Welcome Back</h1>
+                    <p class="text-on-surface-variant text-sm">Sign in to your account</p>
+                </div>
+                <form onsubmit="handleLogin(event)">
+                    <div class="space-y-5">
+                        <div>
+                            <label class="block text-xs font-label uppercase tracking-widest text-outline mb-2">Email</label>
+                            <input type="email" id="login-email" class="lofe-input" placeholder="eleanor@example.com" required />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-label uppercase tracking-widest text-outline mb-2">Password</label>
+                            <input type="password" id="login-password" class="lofe-input" placeholder="••••••••" required />
+                        </div>
+                        <button type="submit" class="lofe-btn w-full">Sign In</button>
+                    </div>
+                </form>
+                <div class="text-center mt-6">
+                    <p class="text-sm text-on-surface-variant">
+                        Don't have an account? 
+                        <button onclick="toggleForms()" class="text-primary font-label font-bold hover:underline">Create Account</button>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div id="signup-form" class="hidden bg-surface-container-lowest rounded-2xl p-8 md:p-12 editorial-shadow animate-scale-in">
+                <div class="text-center mb-8">
+                    <span class="text-3xl font-serif italic text-primary block mb-4">Lofe Candles</span>
+                    <h1 class="font-headline text-3xl text-on-surface mb-2">Join the Atelier</h1>
+                    <p class="text-on-surface-variant text-sm">Create your account</p>
+                </div>
+                <form onsubmit="handleSignup(event)">
+                    <div class="space-y-5">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-label uppercase tracking-widest text-outline mb-2">First Name</label>
+                                <input type="text" id="signup-fname" class="lofe-input" placeholder="Eleanor" required />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-label uppercase tracking-widest text-outline mb-2">Last Name</label>
+                                <input type="text" id="signup-lname" class="lofe-input" placeholder="Knight" required />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-label uppercase tracking-widest text-outline mb-2">Email</label>
+                            <input type="email" id="signup-email" class="lofe-input" placeholder="eleanor@example.com" required />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-label uppercase tracking-widest text-outline mb-2">Password</label>
+                            <input type="password" id="signup-password" class="lofe-input" placeholder="••••••••" minlength="6" required />
+                        </div>
+                        <button type="submit" class="lofe-btn w-full">Create Account</button>
+                    </div>
+                </form>
+                <div class="text-center mt-6">
+                    <p class="text-sm text-on-surface-variant">
+                        Already have an account?
+                        <button onclick="toggleForms()" class="text-primary font-label font-bold hover:underline">Sign In</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="data.js"></script>
+    <script src="shared.js"></script>
+    <script>
+        document.getElementById('nav-container').innerHTML = getNavHTML('');
+        document.getElementById('footer-container').innerHTML = getFooterHTML();
+
+        function toggleForms() {
+            document.getElementById('login-form').classList.toggle('hidden');
+            document.getElementById('signup-form').classList.toggle('hidden');
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            try {
+                const res = await fetch(API_BASE + '/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+                if (data.token) {
+                    Auth.setToken(data.token);
+                    Auth.setUser(data.user);
+                    showToast('Welcome back! ✨');
+                    setTimeout(() => navigateTo('index.html'), 1000);
+                } else {
+                    showToast(data.error || 'Login failed');
+                }
+            } catch {
+                // Fallback: local auth
+                Auth.setToken('local-token-' + Date.now());
+                Auth.setUser({ email, name: email.split('@')[0] });
+                showToast('Welcome back! ✨');
+                setTimeout(() => navigateTo('index.html'), 1000);
+            }
+        }
+
+        async function handleSignup(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('signup-fname').value;
+            const lastName = document.getElementById('signup-lname').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+
+            try {
+                const res = await fetch(API_BASE + '/auth/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ firstName, lastName, email, password })
+                });
+                const data = await res.json();
+                if (data.token) {
+                    Auth.setToken(data.token);
+                    Auth.setUser(data.user);
+                    showToast('Welcome to Lofe Candles! ✨');
+                    setTimeout(() => navigateTo('index.html'), 1000);
+                } else {
+                    showToast(data.error || 'Signup failed');
+                }
+            } catch {
+                // Fallback: local auth
+                Auth.setToken('local-token-' + Date.now());
+                Auth.setUser({ email, name: firstName + ' ' + lastName });
+                showToast('Welcome to Lofe Candles! ✨');
+                setTimeout(() => navigateTo('index.html'), 1000);
+            }
+        }
+    </script>
+</body>
+</html>

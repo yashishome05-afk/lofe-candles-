@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Product Details | Lofe Candles</title>
+    <meta name="description" content="Explore the details, scent notes, and reviews of our artisan candle.">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="tailwind-config.js"></script>
+    <link rel="stylesheet" href="shared.css" />
+    <style>
+        .zoom-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 9998;
+            display: none; align-items: center; justify-content: center; cursor: zoom-out;
+        }
+        .zoom-overlay.active { display: flex; }
+        .zoom-overlay img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+    <div class="page-transition-overlay active"></div>
+    <div id="nav-container"></div>
+
+    <!-- Zoom Overlay -->
+    <div class="zoom-overlay" id="zoom-overlay" onclick="this.classList.remove('active')">
+        <img id="zoom-img" src="" alt="Zoomed product image" />
+    </div>
+
+    <main class="pt-32 pb-20 px-6 md:px-12 max-w-7xl mx-auto">
+        <!-- Breadcrumb -->
+        <div class="mb-8 animate-on-scroll">
+            <nav class="flex items-center gap-2 text-xs font-label uppercase tracking-widest text-outline">
+                <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+                <span>›</span>
+                <a href="shop.html" class="hover:text-primary transition-colors">Shop</a>
+                <span>›</span>
+                <span class="text-on-surface" id="breadcrumb-name">Loading...</span>
+            </nav>
+        </div>
+
+        <!-- Product Hero Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-20 items-start">
+            <!-- Gallery Section -->
+            <div class="lg:col-span-7 flex flex-col gap-6 animate-slide-left">
+                <div class="relative overflow-hidden rounded-xl bg-surface-container-lowest group aspect-[4/5]" id="main-image-container">
+                    <img id="main-product-image" alt="Product Image"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 cursor-zoom-in"
+                        src="" onclick="document.getElementById('zoom-img').src=this.src; document.getElementById('zoom-overlay').classList.add('active');" />
+                </div>
+                <div class="grid grid-cols-4 gap-4" id="thumbnail-grid">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+
+            <!-- Product Details Section -->
+            <div class="lg:col-span-5 sticky top-32 animate-slide-right">
+                <div class="flex flex-col gap-8">
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span id="product-mood-badge" class="px-4 py-1 rounded-full bg-secondary-fixed text-secondary text-[10px] font-label uppercase tracking-widest font-bold"></span>
+                        </div>
+                        <h1 id="product-name" class="text-5xl md:text-6xl font-headline text-on-surface leading-tight tracking-tight"></h1>
+                        <p id="product-price" class="text-2xl text-primary font-light italic"></p>
+                    </div>
+                    <div class="space-y-4">
+                        <p id="product-description" class="text-on-surface-variant font-body leading-relaxed text-lg"></p>
+                    </div>
+
+                    <!-- Scent Notes -->
+                    <div class="grid grid-cols-3 gap-1 bg-surface-container-low p-1 rounded-xl">
+                        <div class="bg-surface-container-lowest p-4 rounded-lg text-center">
+                            <span class="block text-[10px] font-label uppercase tracking-widest text-outline mb-1">Top</span>
+                            <span id="note-top" class="font-headline text-primary"></span>
+                        </div>
+                        <div class="bg-surface-container-lowest p-4 rounded-lg text-center">
+                            <span class="block text-[10px] font-label uppercase tracking-widest text-outline mb-1">Heart</span>
+                            <span id="note-heart" class="font-headline text-primary"></span>
+                        </div>
+                        <div class="bg-surface-container-lowest p-4 rounded-lg text-center">
+                            <span class="block text-[10px] font-label uppercase tracking-widest text-outline mb-1">Base</span>
+                            <span id="note-base" class="font-headline text-primary"></span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-6 py-4 border-y border-outline-variant/15">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">schedule</span>
+                            <span id="burn-time" class="font-label text-sm uppercase tracking-wider text-on-surface-variant"></span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">eco</span>
+                            <span id="wax-type" class="font-label text-sm uppercase tracking-wider text-on-surface-variant"></span>
+                        </div>
+                    </div>
+
+                    <!-- Quantity + Add to Cart -->
+                    <div class="flex flex-col gap-4 pt-4">
+                        <div class="flex items-center gap-4">
+                            <div class="flex items-center border border-outline-variant/20 rounded-xl overflow-hidden">
+                                <button onclick="updateQtyUI(-1)" class="px-4 py-3 hover:bg-surface-container-low transition-colors text-on-surface-variant">−</button>
+                                <span id="qty-display" class="px-4 py-3 font-label font-bold text-on-surface min-w-[3rem] text-center">1</span>
+                                <button onclick="updateQtyUI(1)" class="px-4 py-3 hover:bg-surface-container-low transition-colors text-on-surface-variant">+</button>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <div id="product-stars" class="flex"></div>
+                                <span id="review-count" class="text-xs text-outline font-label ml-1"></span>
+                            </div>
+                        </div>
+                        <button id="add-to-cart-btn" onclick="addToCartFromDetail()"
+                            class="w-full bg-primary text-on-primary py-5 px-8 rounded-xl font-label uppercase tracking-[0.2em] font-bold text-sm shadow-[0_10px_30px_rgba(138,79,55,0.2)] hover:shadow-[0_15px_35px_rgba(138,79,55,0.3)] hover:scale-[1.02] active:scale-95 transition-all duration-300 relative overflow-hidden group">
+                            <span class="relative z-10">Add to Cart</span>
+                            <div class="absolute inset-0 bg-primary-container/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </button>
+                        <button onclick="Wishlist.toggle(currentProduct.id); updateWishlistBtn();"
+                            id="wishlist-btn"
+                            class="w-full bg-surface-container-highest text-primary py-5 px-8 rounded-xl font-label uppercase tracking-[0.2em] font-bold text-sm hover:bg-surface-container-high transition-colors">
+                            Save to Wishlist
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews Section -->
+        <section class="mt-40 animate-on-scroll">
+            <div class="flex flex-col md:flex-row justify-between items-baseline gap-6 mb-12">
+                <div>
+                    <h2 class="text-4xl font-headline text-on-surface mb-2">Customer Reflections</h2>
+                    <div class="flex items-center gap-4">
+                        <div id="review-stars-summary" class="flex text-primary"></div>
+                        <span id="review-count-summary" class="font-label text-sm uppercase tracking-widest text-outline"></span>
+                    </div>
+                </div>
+                <button class="text-primary font-label text-sm uppercase tracking-widest border-b border-primary/30 pb-1 hover:border-primary transition-all">Write a review</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-surface-container-lowest p-10 rounded-xl shadow-[0_20px_40px_rgba(138,79,55,0.03)] border border-outline-variant/5">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <p class="font-bold text-on-surface">Elena V.</p>
+                            <p class="text-xs text-outline font-label uppercase tracking-widest">Verified Collector</p>
+                        </div>
+                        <div class="flex text-primary text-sm">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                    </div>
+                    <p class="italic text-on-surface-variant leading-relaxed">"The scent throw is incredible without being overwhelming. It literally transforms my bedroom into a sanctuary."</p>
+                </div>
+                <div class="bg-surface-container-lowest p-10 rounded-xl shadow-[0_20px_40px_rgba(138,79,55,0.03)] border border-outline-variant/5">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <p class="font-bold text-on-surface">Julian M.</p>
+                            <p class="text-xs text-outline font-label uppercase tracking-widest">Verified Collector</p>
+                        </div>
+                        <div class="flex text-primary text-sm">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star_half</span>
+                        </div>
+                    </div>
+                    <p class="italic text-on-surface-variant leading-relaxed">"Elegant and sophisticated. It burns so evenly. The scent balance is genuinely exceptional — not synthetic at all."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Related Products Section -->
+        <section class="mt-40 animate-on-scroll">
+            <div class="flex items-center justify-between mb-12">
+                <h2 class="text-4xl font-headline text-on-surface">You may also like</h2>
+                <a class="text-primary font-label text-sm uppercase tracking-widest hover:underline decoration-primary-container underline-offset-8" href="shop.html">Explore All</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children" id="related-products">
+                <!-- Filled by JS -->
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="data.js"></script>
+    <script src="shared.js"></script>
+    <script>
+        document.getElementById('nav-container').innerHTML = getNavHTML('shop');
+        document.getElementById('footer-container').innerHTML = getFooterHTML();
+
+        let currentProduct = null;
+        let currentQty = 1;
+
+        // Get product ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const productId = parseInt(params.get('id')) || 5; // Default to Midnight Jasmine
+        currentProduct = PRODUCTS.find(p => p.id === productId);
+
+        if (currentProduct) {
+            document.title = `${currentProduct.name} | Lofe Candles`;
+
+            // Fill product data
+            document.getElementById('breadcrumb-name').textContent = currentProduct.name;
+            document.getElementById('product-name').textContent = currentProduct.name;
+            document.getElementById('product-price').textContent = '$' + currentProduct.price.toFixed(2);
+            document.getElementById('product-description').textContent = currentProduct.description;
+            document.getElementById('product-mood-badge').textContent = currentProduct.mood;
+            document.getElementById('note-top').textContent = currentProduct.topNote;
+            document.getElementById('note-heart').textContent = currentProduct.heartNote;
+            document.getElementById('note-base').textContent = currentProduct.baseNote;
+            document.getElementById('burn-time').textContent = 'Burn Time: ' + currentProduct.burnTime;
+            document.getElementById('wax-type').textContent = currentProduct.wax;
+            document.getElementById('product-stars').innerHTML = buildStars(currentProduct.rating);
+            document.getElementById('review-count').textContent = `(${currentProduct.reviews})`;
+            document.getElementById('review-stars-summary').innerHTML = buildStars(currentProduct.rating);
+            document.getElementById('review-count-summary').textContent = `Based on ${currentProduct.reviews} reviews`;
+
+            // Main image
+            document.getElementById('main-product-image').src = currentProduct.images[0];
+            document.getElementById('main-product-image').alt = currentProduct.name;
+
+            // Thumbnails
+            const thumbGrid = document.getElementById('thumbnail-grid');
+            currentProduct.images.forEach((img, i) => {
+                thumbGrid.innerHTML += `
+                    <div class="aspect-square rounded-lg overflow-hidden bg-surface-container border border-outline-variant/10 cursor-pointer hover:border-primary/30 transition-colors ${i === 0 ? 'border-primary/50' : ''}"
+                         onclick="document.getElementById('main-product-image').src='${img}'; document.querySelectorAll('#thumbnail-grid > div').forEach(t => t.classList.remove('border-primary/50')); this.classList.add('border-primary/50');">
+                        <img class="w-full h-full object-cover" src="${img}" alt="${currentProduct.name} view ${i + 1}" />
+                    </div>
+                `;
+            });
+
+            // Related products
+            const related = PRODUCTS.filter(p => p.id !== currentProduct.id).slice(0, 3);
+            document.getElementById('related-products').innerHTML = related.map(p => buildProductCard(p)).join('');
+
+            updateWishlistBtn();
+        }
+
+        function updateQtyUI(delta) {
+            currentQty = Math.max(1, currentQty + delta);
+            document.getElementById('qty-display').textContent = currentQty;
+        }
+
+        function addToCartFromDetail() {
+            if (currentProduct) {
+                Cart.addItem(currentProduct.id, currentQty);
+            }
+        }
+
+        function updateWishlistBtn() {
+            const btn = document.getElementById('wishlist-btn');
+            if (Wishlist.has(currentProduct.id)) {
+                btn.textContent = '♥ Saved to Wishlist';
+                btn.classList.add('bg-primary-fixed');
+            } else {
+                btn.textContent = 'Save to Wishlist';
+                btn.classList.remove('bg-primary-fixed');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Your Cart | Lofe Candles</title>
+    <meta name="description" content="Review your selected Lofe Candles and proceed to checkout.">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="tailwind-config.js"></script>
+    <link rel="stylesheet" href="shared.css" />
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+    <div class="page-transition-overlay active"></div>
+    <div id="nav-container"></div>
+
+    <main class="pt-32 pb-20 px-6 md:px-12 lg:px-24 max-w-6xl mx-auto min-h-screen">
+        <h1 class="font-headline text-6xl text-primary mb-12 hero-text-reveal">Your Cart</h1>
+
+        <!-- Empty Cart State -->
+        <div id="empty-cart" class="hidden text-center py-20">
+            <span class="material-symbols-outlined text-6xl text-outline/30 mb-6">shopping_bag</span>
+            <h2 class="font-headline text-3xl text-on-surface mb-4">Your cart is empty</h2>
+            <p class="text-on-surface-variant mb-8">Discover our collection and find your perfect candle.</p>
+            <a href="shop.html" class="lofe-btn inline-block">Explore Collection</a>
+        </div>
+
+        <!-- Cart Content -->
+        <div id="cart-content" class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <!-- Cart Items -->
+            <div class="lg:col-span-8" id="cart-items">
+                <!-- Filled by JS -->
+            </div>
+
+            <!-- Order Summary -->
+            <div class="lg:col-span-4">
+                <div class="bg-surface-container-lowest rounded-2xl p-8 sticky top-32 editorial-shadow">
+                    <h2 class="font-headline text-2xl text-on-surface mb-6">Order Summary</h2>
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between text-on-surface-variant font-label text-sm">
+                            <span>Subtotal</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-on-surface-variant font-label text-sm">
+                            <span>Shipping</span>
+                            <span id="shipping">Free</span>
+                        </div>
+                        <div class="border-t border-outline-variant/15 pt-4 flex justify-between font-headline text-lg">
+                            <span>Total</span>
+                            <span id="total" class="text-primary">$0.00</span>
+                        </div>
+                    </div>
+                    <a href="checkout.html" id="checkout-btn"
+                        class="lofe-btn w-full text-center block">
+                        Proceed to Checkout
+                    </a>
+                    <a href="shop.html" class="block text-center mt-4 text-primary font-label text-xs uppercase tracking-widest hover:underline">
+                        Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="data.js"></script>
+    <script src="shared.js"></script>
+    <script>
+        document.getElementById('nav-container').innerHTML = getNavHTML('');
+        document.getElementById('footer-container').innerHTML = getFooterHTML();
+
+        function renderCart() {
+            const items = Cart.getItems();
+            const cartItemsEl = document.getElementById('cart-items');
+            const emptyCart = document.getElementById('empty-cart');
+            const cartContent = document.getElementById('cart-content');
+
+            if (items.length === 0) {
+                emptyCart.classList.remove('hidden');
+                cartContent.classList.add('hidden');
+                return;
+            }
+
+            emptyCart.classList.add('hidden');
+            cartContent.classList.remove('hidden');
+
+            cartItemsEl.innerHTML = items.map(item => {
+                const product = PRODUCTS.find(p => p.id === item.id);
+                if (!product) return '';
+                const lineTotal = product.price * item.qty;
+                return `
+                <div class="flex gap-6 py-8 border-b border-outline-variant/10 animate-on-scroll">
+                    <a href="productdetails.html?id=${product.id}" class="w-28 h-28 md:w-36 md:h-36 rounded-xl overflow-hidden bg-surface-container flex-shrink-0">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                    </a>
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <a href="productdetails.html?id=${product.id}" class="font-headline text-xl text-on-surface hover:text-primary transition-colors">${product.name}</a>
+                            <p class="text-xs text-outline font-label uppercase tracking-widest mt-1">${product.scent}</p>
+                        </div>
+                        <div class="flex items-center justify-between mt-4">
+                            <div class="flex items-center border border-outline-variant/20 rounded-lg overflow-hidden">
+                                <button onclick="updateCartItem(${product.id}, ${item.qty - 1})" class="px-3 py-2 hover:bg-surface-container-low transition-colors text-on-surface-variant text-sm">−</button>
+                                <span class="px-3 py-2 font-label font-bold text-on-surface text-sm">${item.qty}</span>
+                                <button onclick="updateCartItem(${product.id}, ${item.qty + 1})" class="px-3 py-2 hover:bg-surface-container-low transition-colors text-on-surface-variant text-sm">+</button>
+                            </div>
+                            <p class="font-headline text-primary text-lg">$${lineTotal.toFixed(2)}</p>
+                            <button onclick="removeCartItem(${product.id})" class="text-outline hover:text-error transition-colors">
+                                <span class="material-symbols-outlined text-lg">delete</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            // Update totals
+            const subtotal = Cart.getTotal();
+            const shipping = subtotal >= 75 ? 0 : 8.99;
+            document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(2);
+            document.getElementById('shipping').textContent = shipping === 0 ? 'Free' : '$' + shipping.toFixed(2);
+            document.getElementById('total').textContent = '$' + (subtotal + shipping).toFixed(2);
+
+            initScrollAnimations();
+        }
+
+        function updateCartItem(id, qty) {
+            if (qty <= 0) {
+                Cart.removeItem(id);
+            } else {
+                Cart.updateQty(id, qty);
+            }
+            renderCart();
+        }
+
+        function removeCartItem(id) {
+            Cart.removeItem(id);
+            renderCart();
+            showToast('Item removed from cart');
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>
